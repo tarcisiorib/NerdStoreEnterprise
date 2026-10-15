@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using NSE.WebApp.MVC.Extensions;
 using System.Globalization;
 
@@ -35,6 +34,7 @@ namespace NSE.WebApp.MVC.Configurations
             app.UseStatusCodePagesWithRedirects("/erro/{0}");
             app.UseHsts();
 
+            app.UseHttpsRedirection();
             app.UseStaticFiles();
 
             app.UseRouting();

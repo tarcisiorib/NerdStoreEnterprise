@@ -13,7 +13,7 @@ namespace NSE.Clientes.API.Configurations
             {
                 c.SwaggerDoc("v1", new OpenApiInfo()
                 {
-                    Title = "NerdStore Enterprise Catálogo API",
+                    Title = "NerdStore Enterprise Clientes API",
                     Description = "Esta API faz parte do curso de ASP.NET Core Enterprise Applications.",
                     Contact = new OpenApiContact { Name = "Tarcísio Ribeiro", Email = "contato@ridetec.com.br" },
                     License = new OpenApiLicense { Name = "MIT", Url = new Uri("https://opensource.org/licenses/MIT") }

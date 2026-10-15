@@ -34,6 +34,8 @@ namespace NSE.Clientes.API.Configurations
             if (env.IsDevelopment())
                 app.UseDeveloperExceptionPage();
 
+            app.UseHttpsRedirection();
+
             app.UseRouting();
 
             app.UseCors("Total");
