@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.OpenApi.Models;
 using System;
 
-namespace NSE.Carrinho.API.Configurations
+namespace NSE.Pedidos.API.Configuration
 {
     public static class SwaggerConfig
     {
@@ -13,9 +13,9 @@ namespace NSE.Carrinho.API.Configurations
             {
                 c.SwaggerDoc("v1", new OpenApiInfo()
                 {
-                    Title = "NerdStore Enterprise Carrinho API",
+                    Title = "NerdStore Enterprise Pedidos API",
                     Description = "Esta API faz parte do curso de ASP.NET Core Enterprise Applications.",
-                    Contact = new OpenApiContact { Name = "Tarcísio Ribeiro", Email = "contato@ridetec.com.br" },
+                    Contact = new OpenApiContact { Name = "Tarcísio Ribeiro", Email = "contato@thefutureroad.com" },
                     License = new OpenApiLicense { Name = "MIT", Url = new Uri("https://opensource.org/licenses/MIT") }
                 });
 
@@ -49,10 +49,7 @@ namespace NSE.Carrinho.API.Configurations
         public static void UseSwaggerConfiguration(this IApplicationBuilder app)
         {
             app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
-            });
+            app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "v1"));
         }
     }
 }

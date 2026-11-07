@@ -4,16 +4,16 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using NSE.Carrinho.API.Data;
+using NSE.Pedidos.Infra.Data;
 using NSE.WebAPI.Core.Identidade;
 
-namespace NSE.Carrinho.API.Configurations
+namespace NSE.Pedidos.API.Configuration
 {
     public static class ApiConfig
     {
         public static void AddApiConfiguration(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddDbContext<CarrinhoContext>(options =>
+            services.AddDbContext<PedidosContext>(options =>
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
             services.AddControllers();
@@ -23,8 +23,8 @@ namespace NSE.Carrinho.API.Configurations
                 options.AddPolicy("Total", builder =>
                     builder
                         .AllowAnyOrigin()
-                        .AllowAnyMethod()
-                        .AllowAnyHeader());
+                        .AllowAnyHeader()
+                        .AllowAnyMethod());
             });
         }
 
@@ -36,8 +36,6 @@ namespace NSE.Carrinho.API.Configurations
             app.UseHttpsRedirection();
 
             app.UseRouting();
-
-            app.UseCors("Total");
 
             app.UseAuthConfiguration();
 
