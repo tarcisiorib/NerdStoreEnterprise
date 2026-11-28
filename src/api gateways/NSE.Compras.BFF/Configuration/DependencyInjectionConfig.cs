@@ -7,7 +7,7 @@ using NSE.WebAPI.Core.Usuario;
 using Polly;
 using System;
 
-namespace NSE.Compras.BFF.Configurations
+namespace NSE.Compras.BFF.Configuration
 {
     public static class DependencyInjectionConfig
     {
@@ -31,6 +31,12 @@ namespace NSE.Compras.BFF.Configurations
                     p => p.CircuitBreakerAsync(5, TimeSpan.FromSeconds(30)));
             
             services.AddHttpClient<IPedidoService, PedidoService>()
+                .AddHttpMessageHandler<HttpClientAuthorizationDelegatingHandler>()
+                .AddPolicyHandler(PollyExtensions.EsperarTentar())
+                .AddTransientHttpErrorPolicy(
+                    p => p.CircuitBreakerAsync(5, TimeSpan.FromSeconds(30)));
+
+            services.AddHttpClient<IClienteService, ClienteService>()
                 .AddHttpMessageHandler<HttpClientAuthorizationDelegatingHandler>()
                 .AddPolicyHandler(PollyExtensions.EsperarTentar())
                 .AddTransientHttpErrorPolicy(

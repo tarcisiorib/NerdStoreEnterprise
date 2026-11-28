@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using NSE.Compras.BFF.Configurations;
+using NSE.Compras.BFF.Configuration;
 using NSE.WebAPI.Core.Identidade;
 
 namespace NSE.Compras.BFF

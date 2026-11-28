@@ -6,7 +6,7 @@ using Microsoft.Extensions.Hosting;
 using NSE.Compras.BFF.Extensions;
 using NSE.WebAPI.Core.Identidade;
 
-namespace NSE.Compras.BFF.Configurations
+namespace NSE.Compras.BFF.Configuration
 {
     public static class ApiConfig
     {

@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace NSE.WebApp.MVC.Configurations
+namespace NSE.WebApp.MVC.Configuration
 {
     public static class AuthConfig
     {

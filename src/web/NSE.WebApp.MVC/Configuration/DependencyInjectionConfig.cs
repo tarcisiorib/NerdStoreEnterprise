@@ -12,7 +12,7 @@ using Polly.Retry;
 using System;
 using System.Net.Http;
 
-namespace NSE.WebApp.MVC.Configurations
+namespace NSE.WebApp.MVC.Configuration
 {
     public static class DependencyInjectionConfig
     {
@@ -38,6 +38,12 @@ namespace NSE.WebApp.MVC.Configurations
                     p => p.CircuitBreakerAsync(5, TimeSpan.FromSeconds(30)));
 
             services.AddHttpClient<IComprasBffService, ComprasBffService>()
+                .AddHttpMessageHandler<HttpClientAuthorizationDelegatingHandler>()
+                .AddPolicyHandler(PollyExtensions.EsperarTentar())
+                .AddTransientHttpErrorPolicy(
+                    p => p.CircuitBreakerAsync(5, TimeSpan.FromSeconds(30)));
+
+            services.AddHttpClient<IClienteService, ClienteService>()
                 .AddHttpMessageHandler<HttpClientAuthorizationDelegatingHandler>()
                 .AddPolicyHandler(PollyExtensions.EsperarTentar())
                 .AddTransientHttpErrorPolicy(

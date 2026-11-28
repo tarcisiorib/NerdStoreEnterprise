@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.OpenApi.Models;
 using System;
 
-namespace NSE.Compras.BFF.Configurations
+namespace NSE.Compras.BFF.Configuration
 {
     public static class SwaggerConfig
     {

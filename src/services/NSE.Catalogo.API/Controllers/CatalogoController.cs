@@ -32,5 +32,11 @@ namespace NSE.Catalogo.API.Controllers
         {
             return await _repository.ObterPorId(id);
         }
+
+        [HttpGet("catalogo/produtos/lista/{ids}")]
+        public async Task<IEnumerable<Produto>> ObterProdutosPorId(string ids)
+        {
+            return await _repository.ObterProdutosPorId(ids);
+        }
     }
 }
