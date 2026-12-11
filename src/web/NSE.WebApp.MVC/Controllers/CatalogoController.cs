@@ -16,11 +16,15 @@ namespace NSE.WebApp.MVC.Controllers
 
         [HttpGet]
         [Route("")]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index([FromQuery] int ps = 8, [FromQuery] int page = 1, [FromQuery] string q = null)
         {
-            var result = await _catalogoService.ObterTodos();
+            var produtos = await _catalogoService.ObterTodos(ps, page, q);
 
-            return View(result);
+            ViewBag.Pesquisa = q;
+
+            produtos.ReferenceAction = "Index";
+
+            return View(produtos);
         }
 
         [HttpGet]
