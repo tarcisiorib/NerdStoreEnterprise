@@ -1,12 +1,6 @@
-﻿using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using NSE.WebApp.MVC.Models;
 using NSE.WebApp.MVC.Services;
-using System;
-using System.Collections.Generic;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 using System.Threading.Tasks;
 
 namespace NSE.WebApp.MVC.Controllers
@@ -37,7 +31,7 @@ namespace NSE.WebApp.MVC.Controllers
 
            if (ResponsePossuiErros(result.ResponseResult)) return View(usuarioRegistro);
 
-            await RealizarLogin(result);
+            await _authService.RealizarLogin(result);
 
             return RedirectToAction("Index", "Home");
         }
@@ -62,7 +56,7 @@ namespace NSE.WebApp.MVC.Controllers
 
             if (ResponsePossuiErros(result.ResponseResult)) return View(usuarioLogin);
 
-            await RealizarLogin(result);
+            await _authService.RealizarLogin(result);
 
             if (string.IsNullOrEmpty(returnUrl)) return RedirectToAction("", "Catalogo");
 
@@ -73,34 +67,8 @@ namespace NSE.WebApp.MVC.Controllers
         [Route("sair")]
         public async Task<IActionResult> Logout()
         {
-            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            await _authService.Logout();
             return RedirectToAction("", "Catalogo");
-        }
-
-        private async Task RealizarLogin(UsuarioRespostaLogin usuarioRespostaLogin)
-        {
-            var token = ObterTokenFormatado(usuarioRespostaLogin.AccessToken);
-
-            var claims = new List<Claim>();
-            claims.Add(new Claim("JWT", usuarioRespostaLogin.AccessToken));
-            claims.AddRange(token.Claims);
-
-            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-
-            var authProperties = new AuthenticationProperties
-            {
-                ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(60),
-                IsPersistent = true
-            };
-
-            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(claimsIdentity),
-                authProperties);
-        }
-
-        private static JwtSecurityToken ObterTokenFormatado(string jwtToken)
-        {
-            return new JwtSecurityTokenHandler().ReadToken(jwtToken) as JwtSecurityToken;
         }
     }
 }
