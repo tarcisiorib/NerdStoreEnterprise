@@ -26,7 +26,6 @@ namespace NSE.Pagamentos.API
             Configuration = builder.Build();
         }
 
-
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddApiConfiguration(Configuration);

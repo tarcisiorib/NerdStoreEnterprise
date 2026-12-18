@@ -36,7 +36,7 @@ namespace NSE.Pagamentos.API.Configuration
                         {
                             Reference = new OpenApiReference
                             {
-                                Type = ReferenceType.Schema,
+                                Type = ReferenceType.SecurityScheme,
                                 Id = "Bearer"
                             }
                         },
