@@ -47,7 +47,7 @@ namespace NSE.Compras.BFF.Services.gRPC
 
             foreach (var item in carrinhoResponse.Itens)
             {
-                carrinhoDto.Itens.Add(new ItemCarrinhoDTO
+                carrinhoDto.Items.Add(new ItemCarrinhoDTO
                 {
                     Nome = item.Nome,
                     Imagem = item.Imagem,

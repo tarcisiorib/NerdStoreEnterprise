@@ -14,7 +14,7 @@ namespace NSE.Compras.BFF.Models
         public string VoucherCodigo { get; set; }
         public bool VoucherUtilizado { get; set; }
 
-        public List<ItemCarrinhoDTO> PedidoItens { get; set; } = new List<ItemCarrinhoDTO>();
+        public List<ItemCarrinhoDTO> PedidoItems { get; set; } = new List<ItemCarrinhoDTO>();
 
         #endregion
 

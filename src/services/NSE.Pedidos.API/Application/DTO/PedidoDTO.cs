@@ -18,7 +18,7 @@ namespace NSE.Pedidos.API.Application.DTO
         public string VoucherCodigo { get; set; }
         public bool VoucherUtilizado { get; set; }
 
-        public List<PedidoItemDTO> PedidoItens { get; set; }
+        public List<PedidoItemDTO> PedidoItems { get; set; }
         public EnderecoDTO Endereco { get; set; }
         
         public static PedidoDTO ParaPedidoDTO(Pedido pedido)
@@ -32,13 +32,13 @@ namespace NSE.Pedidos.API.Application.DTO
                 ValorTotal = pedido.ValorTotal,
                 Desconto = pedido.Desconto,
                 VoucherUtilizado = pedido.VoucherUtilizado,
-                PedidoItens = new List<PedidoItemDTO>(),
+                PedidoItems = new List<PedidoItemDTO>(),
                 Endereco = new EnderecoDTO()
             };
 
-            foreach (var item in pedido.PedidoItens)
+            foreach (var item in pedido.PedidoItems)
             {
-                peditoDTO.PedidoItens.Add(new PedidoItemDTO
+                peditoDTO.PedidoItems.Add(new PedidoItemDTO
                 {
                     Nome = item.ProdutoNome,
                     Imagem = item.ProdutoImagem,

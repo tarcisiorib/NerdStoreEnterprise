@@ -33,7 +33,7 @@ namespace NSE.Compras.BFF.Controllers
         public async Task<IActionResult> AdicionarPedido(PedidoDTO pedido)
         {
             var carrinho = await _carrinhoService.ObterCarrinho();
-            var produtos = await _catalogoService.ObterItens(carrinho.Itens.Select(p => p.ProdutoId));
+            var produtos = await _catalogoService.ObterItens(carrinho.Items.Select(p => p.ProdutoId));
             var endereco = await _clienteService.ObterEndereco();
 
             if (!await ValidarCarrinhoProdutos(carrinho, produtos)) return CustomResponse();
@@ -66,20 +66,20 @@ namespace NSE.Compras.BFF.Controllers
 
         private async Task<bool> ValidarCarrinhoProdutos(CarrinhoDTO carrinho, IEnumerable<ItemProdutoDTO> produtos)
         {
-            if (carrinho.Itens.Count != produtos.Count())
+            if (carrinho.Items.Count != produtos.Count())
             {
-                var itensIndisponiveis = carrinho.Itens.Select(c => c.ProdutoId).Except(produtos.Select(p => p.Id)).ToList();
+                var itensIndisponiveis = carrinho.Items.Select(c => c.ProdutoId).Except(produtos.Select(p => p.Id)).ToList();
 
                 foreach (var itemId in itensIndisponiveis)
                 {
-                    var itemCarrinho = carrinho.Itens.FirstOrDefault(c => c.ProdutoId == itemId);
+                    var itemCarrinho = carrinho.Items.FirstOrDefault(c => c.ProdutoId == itemId);
                     AdicionarErroProcessamento($"O item {itemCarrinho.Nome} não está mais disponível");
                 }
 
                 return false;
             }
 
-            foreach (var itemCarrinho in carrinho.Itens)
+            foreach (var itemCarrinho in carrinho.Items)
             {
                 var produtoCatalogo = produtos.FirstOrDefault(p => p.Id == itemCarrinho.ProdutoId);
 
@@ -120,7 +120,7 @@ namespace NSE.Compras.BFF.Controllers
             pedido.VoucherUtilizado = carrinho.VoucherUtilizado;
             pedido.ValorTotal = carrinho.ValorTotal;
             pedido.Desconto = carrinho.Desconto;
-            pedido.PedidoItens = carrinho.Itens;
+            pedido.PedidoItems = carrinho.Items;
 
             pedido.Endereco = endereco;
         }

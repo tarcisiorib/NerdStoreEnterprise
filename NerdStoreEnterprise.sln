@@ -13,7 +13,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "web", "web", "{46E5B92A-778
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "identidade", "identidade", "{6065C86E-F87D-4DE6-BA28-6991609AE15F}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Identidade.API", "src\services\NSE.Identitdade.API\NSE.Identidade.API.csproj", "{A853E534-2BD3-4EE5-8F46-435E1D68EC84}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Identitdade.API", "src\services\NSE.Identitdade.API\NSE.Identitdade.API.csproj", "{A853E534-2BD3-4EE5-8F46-435E1D68EC84}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "mvc", "mvc", "{AD6F8460-D41E-4906-A5DE-A154A475E28B}"
 EndProject
@@ -33,7 +33,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Catalogo.API", "src\ser
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "clientes", "clientes", "{DB34309A-DF5B-4830-8B37-726F365309A4}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Clientes.API", "src\services\NSE.Cliente.API\NSE.Clientes.API.csproj", "{2A69D198-EC22-401B-8602-852D7916F9D4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Cliente.API", "src\services\NSE.Cliente.API\NSE.Cliente.API.csproj", "{2A69D198-EC22-401B-8602-852D7916F9D4}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pagamento", "pagamento", "{05BC3939-B5FE-48E7-BD9F-3BC7DAF35BF6}"
 EndProject
@@ -59,7 +59,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Pedidos.Domain", "src\s
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Pedidos.Infra", "src\services\NSE.Pedidos.Infra\NSE.Pedidos.Infra.csproj", "{5CDC56E0-8D7D-4A85-A7B1-DD93F05E004A}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Pagamentos.API", "src\services\NSE.Pagamento.API\NSE.Pagamentos.API.csproj", "{6DB8CB0C-B337-49CF-A5D6-D87503536CC9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Pagamento.API", "src\services\NSE.Pagamento.API\NSE.Pagamento.API.csproj", "{6DB8CB0C-B337-49CF-A5D6-D87503536CC9}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NSE.Pagamentos.NerdsPag", "src\services\NSE.Pagamento.NerdsPag\NSE.Pagamentos.NerdsPag.csproj", "{B28ABBB8-C596-41DE-9822-E9A447F93268}"
 EndProject

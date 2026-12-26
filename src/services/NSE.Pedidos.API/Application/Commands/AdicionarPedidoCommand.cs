@@ -11,7 +11,7 @@ namespace NSE.Pedidos.API.Application.Commands
     {
         public Guid ClienteId { get; set; }
         public decimal ValorTotal { get; set; }
-        public List<PedidoItemDTO> PedidoItens { get; set; }
+        public List<PedidoItemDTO> PedidoItems { get; set; }
 
         public string VoucherCodigo { get; set; }
         public bool VoucherUtilizado { get; set; }
@@ -38,7 +38,7 @@ namespace NSE.Pedidos.API.Application.Commands
                     .NotEqual(Guid.Empty)
                     .WithMessage("Id do cliente inválido");
 
-                RuleFor(c => c.PedidoItens.Count())
+                RuleFor(c => c.PedidoItems.Count())
                     .GreaterThan(0)
                     .WithMessage("O pedido precisa no ter no mínimo um item");
 

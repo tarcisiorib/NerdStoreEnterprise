@@ -44,7 +44,7 @@ namespace NSE.Pedidos.Infra.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "PedidoItens",
+                name: "PedidoItems",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(nullable: false),
@@ -57,9 +57,9 @@ namespace NSE.Pedidos.Infra.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PedidoItens", x => x.Id);
+                    table.PrimaryKey("PK_PedidoItems", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_PedidoItens_Pedidos_PedidoId",
+                        name: "FK_PedidoItems_Pedidos_PedidoId",
                         column: x => x.PedidoId,
                         principalTable: "Pedidos",
                         principalColumn: "Id",
@@ -67,8 +67,8 @@ namespace NSE.Pedidos.Infra.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_PedidoItens_PedidoId",
-                table: "PedidoItens",
+                name: "IX_PedidoItems_PedidoId",
+                table: "PedidoItems",
                 column: "PedidoId");
 
             migrationBuilder.CreateIndex(
@@ -80,7 +80,7 @@ namespace NSE.Pedidos.Infra.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "PedidoItens");
+                name: "PedidoItems");
 
             migrationBuilder.DropTable(
                 name: "Pedidos");

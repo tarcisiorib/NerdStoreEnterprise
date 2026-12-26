@@ -8,6 +8,6 @@ namespace NSE.Compras.BFF.Models
         public VoucherDTO Voucher { get; set; }
         public bool VoucherUtilizado { get; set; }
         public decimal Desconto { get; set; }
-        public List<ItemCarrinhoDTO> Itens { get; set; } = new List<ItemCarrinhoDTO>();
+        public List<ItemCarrinhoDTO> Items { get; set; } = new List<ItemCarrinhoDTO>();
     }
 }

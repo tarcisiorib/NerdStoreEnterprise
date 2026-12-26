@@ -1,4 +1,3 @@
-#See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
 FROM mcr.microsoft.com/dotnet/aspnet:3.1 AS base
 WORKDIR /app
@@ -7,10 +6,13 @@ EXPOSE 443
 
 FROM mcr.microsoft.com/dotnet/sdk:3.1 AS build
 WORKDIR /src
-COPY ["src/api gateways/NSE.Compras.BFF/NSE.Compras.BFF.csproj", "src/api gateways/NSE.Compras.BFF/"]
-RUN dotnet restore "src/api gateways/NSE.Compras.BFF/NSE.Compras.BFF.csproj"
+COPY ["./api gateways/NSE.Compras.BFF/NSE.Compras.BFF.csproj", "api gateways/NSE.Compras.BFF/"]
+COPY ["./building blocks/NSE.Core/NSE.Core.csproj", "building blocks/NSE.WebAPI.Core/"]
+COPY ["./building blocks/NSE.WebAPI.Core/NSE.WebAPI.Core.csproj", "building blocks/NSE.WebAPI.Core/"]
+COPY ["./building blocks/NSE.MessageBus/NSE.MessageBus.csproj", "building blocks/NSE.MessageBus/"]
+RUN dotnet restore "api gateways/NSE.Compras.BFF/NSE.Compras.BFF.csproj"
 COPY . .
-WORKDIR "/src/src/api gateways/NSE.Compras.BFF"
+WORKDIR "api gateways/NSE.Compras.BFF"
 RUN dotnet build "NSE.Compras.BFF.csproj" -c Release -o /app/build
 
 FROM build AS publish

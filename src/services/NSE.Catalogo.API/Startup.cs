@@ -17,7 +17,7 @@ namespace NSE.Catalogo.API
             var builder = new ConfigurationBuilder()
                 .SetBasePath(hostEvironment.ContentRootPath)
                 .AddJsonFile("appsettings.json", true, true)
-                .AddJsonFile($"appsetting.{hostEvironment.EnvironmentName}.json", true, true)
+                .AddJsonFile($"appsettings.{hostEvironment.EnvironmentName}.json", true, true)
                 .AddEnvironmentVariables();
 
             if (hostEvironment.IsDevelopment())

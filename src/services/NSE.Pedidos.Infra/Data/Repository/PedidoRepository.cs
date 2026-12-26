@@ -30,7 +30,7 @@ namespace NSE.Pedidos.Infra.Data.Repository
         public async Task<IEnumerable<Pedido>> ObterListaPorClienteId(Guid clienteId)
         {
             return await _context.Pedidos
-                .Include(p => p.PedidoItens)
+                .Include(p => p.PedidoItems)
                 .AsNoTracking().Where(p => p.ClienteId == clienteId)
                 .ToListAsync();
         }
@@ -47,12 +47,12 @@ namespace NSE.Pedidos.Infra.Data.Repository
 
         public async Task<PedidoItem> ObterItemPorId(Guid id)
         {
-            return await _context.PedidoItens.FindAsync(id);
+            return await _context.PedidoItems.FindAsync(id);
         }
 
         public async Task<PedidoItem> ObterItemPorPedido(Guid pedidoId, Guid produtoId)
         {
-            return await _context.PedidoItens
+            return await _context.PedidoItems
                 .FirstOrDefaultAsync(p => p.ProdutoId == produtoId && p.PedidoId == pedidoId);
         }
 

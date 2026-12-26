@@ -90,7 +90,7 @@ namespace NSE.Pedidos.Infra.Migrations
 
                     b.HasIndex("PedidoId");
 
-                    b.ToTable("PedidoItens");
+                    b.ToTable("PedidoItems");
                 });
 
             modelBuilder.Entity("NSE.Pedidos.Domain.Vouchers.Voucher", b =>
@@ -186,7 +186,7 @@ namespace NSE.Pedidos.Infra.Migrations
             modelBuilder.Entity("NSE.Pedidos.Domain.Pedidos.PedidoItem", b =>
                 {
                     b.HasOne("NSE.Pedidos.Domain.Pedidos.Pedido", "Pedido")
-                        .WithMany("PedidoItens")
+                        .WithMany("PedidoItems")
                         .HasForeignKey("PedidoId")
                         .IsRequired();
                 });

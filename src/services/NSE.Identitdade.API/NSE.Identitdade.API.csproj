@@ -28,7 +28,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\building blocks\NSE.Core\NSE.Core.csproj" />
     <ProjectReference Include="..\..\building blocks\NSE.WebAPI.Core\NSE.WebAPI.Core.csproj" />
-    <ProjectReference Include="..\NSE.Cliente.API\NSE.Clientes.API.csproj" />
+    <ProjectReference Include="..\NSE.Cliente.API\NSE.Cliente.API.csproj" />
   </ItemGroup>
 
 

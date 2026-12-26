@@ -33,15 +33,15 @@ namespace NSE.Compras.BFF.Controllers
         [Route("compras/carrinho")]
         public async Task<IActionResult> Index()
         {
-            return CustomResponse(await _carrinhoGrpcService.ObterCarrinho());
+            return CustomResponse(await _carrinhoService.ObterCarrinho());
         }
 
         [HttpGet]
         [Route("compras/carrinho-quantidade")]
         public async Task<int> ObterQuantidadeCarrinho()
         {
-            var quantidade = await _carrinhoGrpcService.ObterCarrinho();
-            return quantidade?.Itens.Sum(i => i.Quantidade) ?? 0;
+            var quantidade = await _carrinhoService.ObterCarrinho();
+            return quantidade?.Items.Sum(i => i.Quantidade) ?? 0;
         }
 
         [HttpPost]
@@ -117,7 +117,7 @@ namespace NSE.Compras.BFF.Controllers
             if (quantidade < 1) AdicionarErroProcessamento($"Escolha ao menos uma unidade do produto {produto.Nome}");
 
             var carrinho = await _carrinhoService.ObterCarrinho();
-            var itemCarrinho = carrinho.Itens.FirstOrDefault(p => p.ProdutoId == produto.Id);
+            var itemCarrinho = carrinho.Items.FirstOrDefault(p => p.ProdutoId == produto.Id);
 
             if (itemCarrinho != null && itemCarrinho.Quantidade + quantidade > produto.QuantidadeEstoque)
             {

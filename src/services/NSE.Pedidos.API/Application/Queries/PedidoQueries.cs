@@ -45,7 +45,7 @@ namespace NSE.Pedidos.API.Application.Queries
                                     ,PIT.PRODUTOIMAGEM
                                     ,PIT.VALORUNITARIO
                                  FROM PEDIDOS P
-                                 INNER JOIN PEDIDOITENS PIT ON P.ID = PIT.PEDIDOID
+                                 INNER JOIN PEDIDOITEMS PIT ON P.ID = PIT.PEDIDOID
                                  WHERE P.CLIENTEID = @clienteId
                                  AND P.PEDIDOSTATUS = 1
                                  ORDER BY P.DATACADASTRO DESC";
@@ -73,15 +73,15 @@ namespace NSE.Pedidos.API.Application.Queries
                                     ,PI.PRODUTOID
                                     ,PI.QUANTIDADE
                                  FROM PEDIDOS P
-                                 INNER JOIN PEDIDOITENS PI ON P.ID = PI.PEDIDOID
+                                 INNER JOIN PEDIDOITEMS PI ON P.ID = PI.PEDIDOID
                                  WHERE P.PEDIDOSTATUS = 1
                                  ORDER BY P.DATACADASTRO";
 
             var pedido = await _pedidoRepository.ObterConexao().QueryAsync<PedidoDTO, PedidoItemDTO, PedidoDTO>(sql,
                     (p, pi) =>
                     {
-                        p.PedidoItens = new List<PedidoItemDTO>();
-                        p.PedidoItens.Add(pi);
+                        p.PedidoItems = new List<PedidoItemDTO>();
+                        p.PedidoItems.Add(pi);
 
                         return p;
                     }, splitOn: "PedidoId,PedidoItemId");
@@ -99,7 +99,7 @@ namespace NSE.Pedidos.API.Application.Queries
                 Desconto = result[0].DESCONTO,
                 VoucherUtilizado = result[0].VOUCHERUTILIZADO,
 
-                PedidoItens = new List<PedidoItemDTO>(),
+                PedidoItems = new List<PedidoItemDTO>(),
                 Endereco = new EnderecoDTO
                 {
                     Logradouro = result[0].LOGRADOURO,
@@ -122,7 +122,7 @@ namespace NSE.Pedidos.API.Application.Queries
                     Imagem = item.PRODUTOIMAGEM
                 };
 
-                pedido.PedidoItens.Add(pedidoItem);
+                pedido.PedidoItems.Add(pedidoItem);
             }
 
 

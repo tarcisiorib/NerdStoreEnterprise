@@ -8,12 +8,12 @@ namespace NSE.Pedidos.Domain.Pedidos
 {
     public class Pedido : Entity, IAggregateRoot
     {
-        public Pedido(Guid clienteId, decimal valorTotal, List<PedidoItem> pedidoItens,
+        public Pedido(Guid clienteId, decimal valorTotal, List<PedidoItem> pedidoItems,
             bool voucherUtilizado = false, decimal desconto = 0, Guid? voucherId = null)
         {
             ClienteId = clienteId;
             ValorTotal = valorTotal;
-            _pedidoItens = pedidoItens;
+            _pedidoItems = pedidoItems;
             Desconto = desconto;
             VoucherUtilizado = voucherUtilizado;
             VoucherId = voucherId;
@@ -33,8 +33,8 @@ namespace NSE.Pedidos.Domain.Pedidos
         public DateTime DataCadastro { get; set; }
         public PedidoStatus PedidoStatus { get; private set; }
 
-        private readonly List<PedidoItem> _pedidoItens;
-        public IReadOnlyCollection<PedidoItem> PedidoItens => _pedidoItens;
+        private readonly List<PedidoItem> _pedidoItems;
+        public IReadOnlyCollection<PedidoItem> PedidoItems => _pedidoItems;
 
         public Endereco Endereco { get; private set; }
         public Voucher Voucher { get; private set; }
@@ -68,7 +68,7 @@ namespace NSE.Pedidos.Domain.Pedidos
 
         public void CalcularValorPedido()
         {
-            ValorTotal = PedidoItens.Sum(p => p.CalcularValor());
+            ValorTotal = PedidoItems.Sum(p => p.CalcularValor());
             CalcularValorTotalDesconto();
         }
 

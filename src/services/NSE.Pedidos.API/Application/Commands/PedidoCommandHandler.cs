@@ -64,7 +64,7 @@ namespace NSE.Pedidos.API.Application.Commands
                 Estado = message.Endereco.Estado
             };
 
-            var pedido = new Pedido(message.ClienteId, message.ValorTotal, message.PedidoItens.Select(PedidoItemDTO.ParaPedidoItem).ToList(),
+            var pedido = new Pedido(message.ClienteId, message.ValorTotal, message.PedidoItems.Select(PedidoItemDTO.ParaPedidoItem).ToList(),
                 message.VoucherUtilizado, message.Desconto);
 
             pedido.AtribuirEndereco(endereco);
